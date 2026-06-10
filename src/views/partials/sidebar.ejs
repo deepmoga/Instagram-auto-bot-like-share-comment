@@ -3,6 +3,7 @@
   <% if (role === 'superadmin') { %>
     <a href="/admin/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
     <a href="/admin/clients" class="<%= active === 'clients' ? 'active' : '' %>">Clients</a>
+    <a href="/admin/settings" class="<%= active === 'settings' ? 'active' : '' %>">Settings</a>
   <% } else { %>
     <a href="/client/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
     <a href="/client/accounts" class="<%= active === 'accounts' ? 'active' : '' %>">Social Accounts</a>

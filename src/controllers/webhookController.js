@@ -13,7 +13,7 @@ async function verifyWebhook(req, res) {
     const token = req.query['hub.verify_token'];
     const challenge = req.query['hub.challenge'];
 
-    if (mode === 'subscribe' && metaService.verifyWebhookToken(token)) {
+    if (mode === 'subscribe' && (await metaService.verifyWebhookToken(token))) {
       const { accountId } = req.params;
       const socialAccount = await SocialAccount.findByPk(accountId);
       if (socialAccount && !socialAccount.webhook_verified) {

@@ -1,11 +1,34 @@
 const Anthropic = require('@anthropic-ai/sdk');
 const logger = require('../utils/logger');
+const settingsService = require('./settingsService');
 require('dotenv').config();
-
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 const MODEL = 'claude-haiku-4-5';
 const MAX_TOKENS = 200;
+
+let cachedClient = null;
+let cachedApiKey = null;
+
+/**
+ * Get an Anthropic client built from the configured API key (DB setting, falling
+ * back to ANTHROPIC_API_KEY env var). The client is cached and only rebuilt when
+ * the key changes.
+ * @returns {Promise<Anthropic|null>}
+ */
+async function getClient() {
+  const apiKey = await settingsService.getSetting('ANTHROPIC_API_KEY');
+
+  if (!apiKey) {
+    return null;
+  }
+
+  if (!cachedClient || cachedApiKey !== apiKey) {
+    cachedClient = new Anthropic({ apiKey });
+    cachedApiKey = apiKey;
+  }
+
+  return cachedClient;
+}
 
 const CLASSIFY_SYSTEM_PROMPT = `You are a social media comment classifier. Analyze the comment and return ONLY a valid JSON object with no markdown, no explanation, no extra text. JSON format: { type: string (positive|negative|question|spam), sentiment_score: float 0.0-1.0, language: string (punjabi|hindi|english|mixed), is_abusive: boolean, key_issue: string or null }. Rules: positive = appreciation/thanks/love/praise. negative = complaint/problem/bad experience/dissatisfied. question = asking for info/price/details. spam = irrelevant/promotional/gibberish/repeated characters. is_abusive = true if contains hate speech or offensive language. key_issue = brief 3-5 word description of problem if negative, else null.`;
 
@@ -35,6 +58,11 @@ async function classifyComment(commentText, hasMedia) {
   }
 
   try {
+    const anthropic = await getClient();
+    if (!anthropic) {
+      throw new Error('ANTHROPIC_API_KEY is not configured');
+    }
+
     const response = await anthropic.messages.create({
       model: MODEL,
       max_tokens: MAX_TOKENS,
@@ -107,6 +135,11 @@ Reply type rules:
   systemPrompt += `\n\nNo hashtags. No emojis unless tone is friendly or casual.`;
 
   try {
+    const anthropic = await getClient();
+    if (!anthropic) {
+      throw new Error('ANTHROPIC_API_KEY is not configured');
+    }
+
     const response = await anthropic.messages.create({
       model: MODEL,
       max_tokens: MAX_TOKENS,

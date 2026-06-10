@@ -5,6 +5,7 @@ const SocialAccount = require('./SocialAccount');
 const ReplyConfig = require('./ReplyConfig');
 const CommentLog = require('./CommentLog');
 const WebhookEvent = require('./WebhookEvent');
+const Setting = require('./Setting');
 
 // Client hasMany SocialAccounts
 Client.hasMany(SocialAccount, { foreignKey: 'client_id', as: 'socialAccounts' });
@@ -30,4 +31,5 @@ module.exports = {
   ReplyConfig,
   CommentLog,
   WebhookEvent,
+  Setting,
 };

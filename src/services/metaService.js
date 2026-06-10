@@ -1,5 +1,6 @@
 const axios = require('axios');
 const logger = require('../utils/logger');
+const settingsService = require('./settingsService');
 require('dotenv').config();
 
 const BASE_URL = 'https://graph.facebook.com/v19.0';
@@ -79,10 +80,11 @@ async function getAccountInfo(accessToken) {
 /**
  * Verify a webhook hub.verify_token against the configured token.
  * @param {string} token
- * @returns {boolean}
+ * @returns {Promise<boolean>}
  */
-function verifyWebhookToken(token) {
-  return token === process.env.WEBHOOK_VERIFY_TOKEN;
+async function verifyWebhookToken(token) {
+  const verifyToken = await settingsService.getSetting('WEBHOOK_VERIFY_TOKEN');
+  return !!verifyToken && token === verifyToken;
 }
 
 module.exports = {

@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const { Op, fn, col, literal } = require('sequelize');
 const { validationResult } = require('express-validator');
 const { Client, SocialAccount, CommentLog } = require('../models');
+const settingsService = require('../services/settingsService');
 
 const SALT_ROUNDS = 12;
 
@@ -158,4 +159,66 @@ async function deleteClient(req, res) {
   }
 }
 
-module.exports = { getDashboard, listClients, createClient, updateClient, deleteClient };
+/**
+ * GET /api/admin/settings
+ */
+async function getSettings(req, res) {
+  try {
+    const settings = await settingsService.getManagedSettingsStatus();
+
+    return res.status(200).json({
+      success: true,
+      data: settings,
+      message: 'Settings fetched successfully',
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message, code: 500 });
+  }
+}
+
+/**
+ * PUT /api/admin/settings
+ */
+async function updateSettings(req, res) {
+  try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, message: errors.array()[0].msg, code: 400 });
+    }
+
+    const allowedKeys = Object.keys(settingsService.MANAGED_KEYS);
+    const updates = req.body || {};
+
+    for (const key of Object.keys(updates)) {
+      if (!allowedKeys.includes(key)) {
+        return res.status(400).json({ success: false, message: `Unknown setting: ${key}`, code: 400 });
+      }
+    }
+
+    for (const key of allowedKeys) {
+      if (Object.prototype.hasOwnProperty.call(updates, key)) {
+        await settingsService.setSetting(key, updates[key]);
+      }
+    }
+
+    const settings = await settingsService.getManagedSettingsStatus();
+
+    return res.status(200).json({
+      success: true,
+      data: settings,
+      message: 'Settings updated successfully',
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message, code: 500 });
+  }
+}
+
+module.exports = {
+  getDashboard,
+  listClients,
+  createClient,
+  updateClient,
+  deleteClient,
+  getSettings,
+  updateSettings,
+};

@@ -1,0 +1,38 @@
+<%- include('../partials/head', { title: 'Settings', role: 'superadmin', active: 'settings' }) %>
+
+  <div class="topbar">
+    <h1>Settings</h1>
+  </div>
+
+  <div class="error-message" id="error-message"></div>
+  <div class="success-message" id="success-message"></div>
+
+  <div class="card">
+    <h2>API Credentials</h2>
+    <p>These values are stored securely (encrypted) in the database. Leave a field blank to keep its current value unchanged.</p>
+
+    <form id="settings-form">
+      <div class="form-group">
+        <label for="anthropic-key">Anthropic API Key</label>
+        <input type="password" id="anthropic-key" autocomplete="off" placeholder="sk-ant-..." />
+        <div class="setting-status" id="status-ANTHROPIC_API_KEY"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="meta-app-secret">Meta App Secret</label>
+        <input type="password" id="meta-app-secret" autocomplete="off" placeholder="Meta App Secret" />
+        <div class="setting-status" id="status-META_APP_SECRET"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="webhook-verify-token">Webhook Verify Token</label>
+        <input type="password" id="webhook-verify-token" autocomplete="off" placeholder="Webhook verify token" />
+        <div class="setting-status" id="status-WEBHOOK_VERIFY_TOKEN"></div>
+      </div>
+
+      <button type="submit">Save Settings</button>
+    </form>
+  </div>
+
+<%- include('../partials/foot') %>
+<script src="/js/admin-settings.js"></script>

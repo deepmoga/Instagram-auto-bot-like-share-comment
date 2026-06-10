@@ -9,6 +9,7 @@ router.get('/login', (req, res) => res.render('login'));
 // Super admin pages
 router.get('/admin/dashboard', (req, res) => res.render('admin/dashboard'));
 router.get('/admin/clients', (req, res) => res.render('admin/clients'));
+router.get('/admin/settings', (req, res) => res.render('admin/settings'));
 
 // Client pages
 router.get('/client/dashboard', (req, res) => res.render('client/dashboard'));

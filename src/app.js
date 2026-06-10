@@ -29,6 +29,9 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// Trust the Apache reverse proxy in front of this app (sets X-Forwarded-For)
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet());
 app.use(cors({ origin: process.env.FRONTEND_URL }));

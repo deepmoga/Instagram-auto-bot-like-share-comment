@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: 'Dashboard', role: 'client', active: 'dashboard' }) %>
+
+  <div class="topbar">
+    <h1>Dashboard</h1>
+  </div>
+
+  <div class="error-message" id="error-message"></div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Total Social Accounts</div>
+      <div class="value" id="stat-accounts">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Comments Today</div>
+      <div class="value" id="stat-comments">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Reply Rate</div>
+      <div class="value" id="stat-reply-rate">--</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Quick Links</h2>
+    <p><a href="/client/accounts">Manage your Instagram &amp; Facebook accounts &rarr;</a></p>
+  </div>
+
+<%- include('../partials/foot') %>
+<script src="/js/client-dashboard.js"></script>

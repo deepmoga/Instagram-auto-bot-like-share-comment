@@ -1,0 +1,41 @@
+<%- include('../partials/head', { title: 'Admin Dashboard', role: 'superadmin', active: 'dashboard' }) %>
+
+  <div class="topbar">
+    <h1>Dashboard</h1>
+  </div>
+
+  <div class="error-message" id="error-message"></div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Total Clients</div>
+      <div class="value" id="stat-clients">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Social Accounts</div>
+      <div class="value" id="stat-accounts">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Comments Today</div>
+      <div class="value" id="stat-comments">--</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Top Accounts Today</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>Platform</th>
+          <th>Comments Today</th>
+        </tr>
+      </thead>
+      <tbody id="top-accounts-body">
+        <tr><td colspan="3" class="empty-state">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<%- include('../partials/foot') %>
+<script src="/js/admin-dashboard.js"></script>

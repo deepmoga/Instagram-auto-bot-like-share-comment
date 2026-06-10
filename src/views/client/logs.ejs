@@ -1,0 +1,52 @@
+<%- include('../partials/head', { title: 'Comment Logs', role: 'client', active: 'accounts' }) %>
+
+  <div class="topbar">
+    <h1>Comment Logs</h1>
+    <a class="btn btn-secondary" href="/client/accounts">&larr; Back to Accounts</a>
+  </div>
+
+  <div class="error-message" id="error-message"></div>
+
+  <div class="card">
+    <div class="toolbar">
+      <select id="filter-type">
+        <option value="">All types</option>
+        <option value="positive">Positive</option>
+        <option value="negative">Negative</option>
+        <option value="question">Question</option>
+        <option value="image_gif">Image/GIF</option>
+        <option value="spam">Spam</option>
+      </select>
+      <input type="date" id="filter-start" />
+      <input type="date" id="filter-end" />
+      <button id="apply-filters" class="btn-sm">Apply Filters</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Commenter</th>
+          <th>Comment</th>
+          <th>Type</th>
+          <th>Sentiment</th>
+          <th>Reply Sent</th>
+          <th>Liked</th>
+          <th>Hidden</th>
+          <th>Time (ms)</th>
+        </tr>
+      </thead>
+      <tbody id="logs-body">
+        <tr><td colspan="9" class="empty-state">Loading...</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <button id="prev-page" class="btn-sm btn-secondary">Previous</button>
+      <span id="page-info"></span>
+      <button id="next-page" class="btn-sm btn-secondary">Next</button>
+    </div>
+  </div>
+
+<%- include('../partials/foot') %>
+<script src="/js/client-logs.js"></script>

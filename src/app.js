@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -19,9 +20,14 @@ const adminRoutes = require('./routes/admin');
 const clientRoutes = require('./routes/client');
 const accountRoutes = require('./routes/accounts');
 const webhookRoutes = require('./routes/webhook');
+const viewRoutes = require('./routes/views');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// View engine
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 
 // Security middleware
 app.use(helmet());
@@ -30,6 +36,9 @@ app.use(cors({ origin: process.env.FRONTEND_URL }));
 // Body parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Static assets
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Rate limiting
 const apiLimiter = rateLimit({
@@ -49,6 +58,9 @@ app.use((req, res, next) => {
   });
   next();
 });
+
+// Dashboard views
+app.use('/', viewRoutes);
 
 // Routes
 app.use('/api/auth', authRoutes);

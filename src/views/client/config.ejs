@@ -1,0 +1,62 @@
+<%- include('../partials/head', { title: 'Reply Configuration', role: 'client', active: 'accounts' }) %>
+
+  <div class="topbar">
+    <h1>Reply Configuration</h1>
+    <a class="btn btn-secondary" href="/client/accounts">&larr; Back to Accounts</a>
+  </div>
+
+  <div class="error-message" id="error-message"></div>
+  <div class="success-message" id="success-message"></div>
+
+  <div class="card">
+    <form id="config-form">
+      <div class="form-group">
+        <label for="language">Reply Language</label>
+        <select id="language">
+          <option value="auto">Auto (match commenter's language)</option>
+          <option value="punjabi">Punjabi</option>
+          <option value="hindi">Hindi</option>
+          <option value="english">English</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tone">Reply Tone</label>
+        <select id="tone">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly</option>
+          <option value="casual">Casual</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="custom-positive">Custom Positive Reply Template (optional)</label>
+        <textarea id="custom-positive" rows="2" placeholder="e.g. Thank you so much for your kind words! ❤️"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="custom-negative">Custom Negative Reply Template (optional)</label>
+        <textarea id="custom-negative" rows="2" placeholder="e.g. We're sorry for the inconvenience. Please DM us so we can help."></textarea>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="auto-like" />
+        <label for="auto-like">Auto-like comments</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="auto-reply" />
+        <label for="auto-reply">Auto-reply to comments</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="hide-spam" />
+        <label for="hide-spam">Hide spam / abusive comments</label>
+      </div>
+
+      <button type="submit">Save Configuration</button>
+    </form>
+  </div>
+
+<%- include('../partials/foot') %>
+<script src="/js/client-config.js"></script>
